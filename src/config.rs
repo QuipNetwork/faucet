@@ -94,11 +94,13 @@ pub struct Config {
 
     /// Max seconds `/request` waits to confirm a drip actually landed on-chain
     /// before treating it as a miss (see `ChainClient::submit_lane`). A drip only
-    /// returns 200 once its nonce is observed consumed on-chain; on a confirmed
-    /// miss the lane is healed inline (so the next drip lands) and an honest 502 is
-    /// returned. Keep this below the client-side request timeout (the health check
-    /// uses 12s), and at or above one block time so healthy drips are not false-missed.
-    #[arg(long, default_value_t = 10.0)]
+    /// returns 200 once its nonce is observed consumed on-chain. On a miss the
+    /// faucet returns 502: with the extrinsic hash if the drip is still in the pool
+    /// (lane kept), or after healing the lane inline if it was dropped.
+    /// Keep this a few seconds below the slowest caller's timeout: the agls site's
+    /// server gives up at 20 s. 15 s covers a drip that lands one or two blocks
+    /// (6 s each) behind a burst of other transactions (QUI-2682).
+    #[arg(long, default_value_t = 15.0)]
     pub drip_confirm_timeout_seconds: f64,
     /// Seconds between on-chain nonce polls while confirming a drip landed.
     #[arg(long, default_value_t = 1.0)]
