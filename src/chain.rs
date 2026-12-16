@@ -238,17 +238,37 @@ impl ChainClient {
                     {
                         return Ok(hash);
                     }
-                    // Confirmed miss: the nonce was not consumed within the budget.
-                    // Heal the lane so the next drip lands immediately. Only lower it
-                    // on a real gap, so we don't clobber a concurrent healer's fresh
-                    // allocation. We return an honest error rather than resubmitting:
-                    // the inclusion signal only resolves at the deadline, so an
-                    // in-request retry would just double the latency — the inline heal
-                    // already restores service for the next request.
+                    // Miss: the nonce was not consumed within the budget. Under load
+                    // (a burst of large transactions ahead of ours) the drip usually
+                    // lands a block or three later, so first ask the node whether it
+                    // still holds the transaction (QUI-2682).
                     let onchain = self.account_nonce_onchain(account).await?;
                     if onchain > nonce {
                         return Ok(hash); // landed on the final poll boundary after all
                     }
+                    if self.pool_holds(&client, &bytes).await {
+                        // Still queued: keep the lane. Lowering it now would hand
+                        // this nonce to the next drip, which then collides with (or
+                        // replaces) the pending one. If the transaction is dropped
+                        // later, the reconcile watchdog resyncs the lane.
+                        warn!(
+                            "drip nonce {nonce} not included within {}s; still in the \
+                             pool, lane kept",
+                            confirm_timeout.as_secs()
+                        );
+                        return Err(DripPending {
+                            nonce,
+                            hash,
+                            waited: confirm_timeout,
+                        }
+                        .into());
+                    }
+                    // Gone from the pool: heal the lane so the next drip lands
+                    // immediately. Only lower it on a real gap, so we don't clobber
+                    // a concurrent healer's fresh allocation. We return an honest
+                    // error rather than resubmitting: the inclusion signal only
+                    // resolves at the deadline, so an in-request retry would double
+                    // the latency, and the inline heal restores the next request.
                     if lane.current() > onchain {
                         lane.resync(onchain);
                     }
@@ -279,6 +299,23 @@ impl ChainClient {
             }
         }
         bail!("base submit stale after retries: {last_err}")
+    }
+
+    /// Whether the node still holds `encoded` in its transaction pool. If the
+    /// pool cannot be read, answer `true`: keeping the lane is the safe side, since
+    /// a lane left ahead of a dropped transaction is resynced by the reconcile
+    /// watchdog, while a lane lowered under a pending one reuses its nonce.
+    async fn pool_holds(&self, client: &WsClient, encoded: &[u8]) -> bool {
+        match client
+            .request::<Vec<String>, _>("author_pendingExtrinsics", rpc_params![])
+            .await
+        {
+            Ok(pending) => pool_contains(&pending, encoded),
+            Err(err) => {
+                warn!("drip pool check failed, keeping the lane: {err:#}");
+                true
+            }
+        }
     }
 
     /// Poll `account`'s **on-chain** nonce until it advances past `nonce` (the chain
@@ -430,6 +467,38 @@ async fn verify_dev_chain(client: &WsClient) -> Result<()> {
     }
 }
 
+/// A drip that was accepted into the pool but not included within the confirm
+/// budget, and is still in the pool: it will most likely land shortly.
+#[derive(Debug)]
+pub struct DripPending {
+    pub nonce: u32,
+    pub hash: Hash,
+    pub waited: Duration,
+}
+
+impl std::fmt::Display for DripPending {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "drip nonce {} submitted but not included within {}s; still pending",
+            self.nonce,
+            self.waited.as_secs()
+        )
+    }
+}
+
+impl std::error::Error for DripPending {}
+
+/// `author_pendingExtrinsics` returns 0x-prefixed hex; compare case-insensitively.
+fn pool_contains(pending: &[String], encoded: &[u8]) -> bool {
+    let wanted = hex::encode(encoded);
+    pending.iter().any(|item| {
+        item.strip_prefix("0x")
+            .unwrap_or(item)
+            .eq_ignore_ascii_case(&wanted)
+    })
+}
+
 fn account_storage_key(account: &AccountId) -> String {
     let mut key = twox_128(b"System").to_vec();
     key.extend(twox_128(b"Account"));
@@ -458,5 +527,40 @@ mod readiness_tests {
         assert!(state.is_ready(Instant::now()));
         state.record(Some(0));
         assert!(!state.is_ready(Instant::now()));
+    }
+}
+
+#[cfg(test)]
+mod pool_tests {
+    use super::*;
+
+    #[test]
+    fn pool_contains_matches_hex_with_or_without_prefix_and_case() {
+        let encoded = [0xabu8, 0x01, 0xff];
+        assert!(pool_contains(&["0xab01ff".into()], &encoded));
+        assert!(pool_contains(&["0xAB01FF".into()], &encoded));
+        assert!(pool_contains(&["ab01ff".into()], &encoded));
+        assert!(pool_contains(&["0x00".into(), "0xab01ff".into()], &encoded));
+    }
+
+    #[test]
+    fn pool_contains_rejects_other_or_partial_extrinsics() {
+        let encoded = [0xabu8, 0x01, 0xff];
+        assert!(!pool_contains(&[], &encoded));
+        assert!(!pool_contains(&["0xab01".into()], &encoded));
+        assert!(!pool_contains(&["0xab01ff00".into()], &encoded));
+    }
+
+    #[test]
+    fn drip_pending_survives_anyhow_and_names_the_nonce() {
+        let err: anyhow::Error = DripPending {
+            nonce: 1182,
+            hash: Hash::zero(),
+            waited: Duration::from_secs(15),
+        }
+        .into();
+        let pending = err.downcast_ref::<DripPending>().expect("downcast");
+        assert_eq!(pending.nonce, 1182);
+        assert!(format!("{err:#}").contains("not included within 15s; still pending"));
     }
 }

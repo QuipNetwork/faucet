@@ -7,9 +7,9 @@ use quip_protocol_runtime::AccountId;
 use serde::Deserialize;
 use serde_json::{json, Value};
 use sp_core::crypto::Ss58Codec;
-use tracing::{error, info};
+use tracing::{error, info, warn};
 
-use crate::{calls, client::format_hash, gate::GateDecision, AppState};
+use crate::{calls, chain::DripPending, client::format_hash, gate::GateDecision, AppState};
 
 type Reply = (StatusCode, Json<Value>);
 
@@ -224,6 +224,30 @@ pub async fn request(State(state): State<Arc<AppState>>, Json(req): Json<FundReq
             )
         }
         Err(submit_err) => {
+            if let Some(pending) = submit_err.downcast_ref::<DripPending>() {
+                // Accepted and still queued: it will most likely land in a block or
+                // two (QUI-2682). Count the address as funded so it can't queue a
+                // second drip meanwhile, and keep 502 (agls reads it as
+                // "unconfirmed: check the balance"), but name the transaction.
+                state.gate.commit(&key);
+                let extrinsic_hash = format_hash(&pending.hash);
+                warn!(
+                    route = "/request",
+                    dest = %req.dest,
+                    dest_account = %key,
+                    amount_plancks = %amount,
+                    extrinsic_hash = %extrinsic_hash,
+                    outcome = "pending",
+                    "/request drip pending: {submit_err:#}"
+                );
+                return reply(
+                    StatusCode::BAD_GATEWAY,
+                    json!({
+                        "error": "submitted but not yet included; check the balance before requesting again",
+                        "extrinsic_hash": extrinsic_hash,
+                    }),
+                );
+            }
             error!(
                 route = "/request",
                 dest = %req.dest,

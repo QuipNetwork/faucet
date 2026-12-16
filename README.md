@@ -57,7 +57,7 @@ again for a fresh one. Hybrid-chain responses carry the H4 signature envelope
 | `409` | Destination already funded — free balance exceeds `--max-funded-balance-plancks` (default: one dispense; set 0 to deny any funds). Body includes `free_balance_plancks`. Not `403`: a Flux host blocks the sender from this port for minutes after one, and behind FDM the sender is the load balancer. |
 | `429` | Rate limited (`retry_after_seconds`). Confirmed-empty accounts use the short `--lenient-rate-limit-seconds`; if the balance query can't run, the strict `--rate-limit-seconds` applies. |
 | `503` | `/sign` pool temporarily exhausted (`retry_after_seconds`), or balance check unavailable when `--balance-query-fail-closed`. |
-| `502` | Transfer/sign failed; see logs. |
+| `502` | Not confirmed or failed. With `extrinsic_hash`: submitted but not included within the confirm wait (default 15 s) and still pending; it usually lands within a block or two, so check the balance before retrying. Without it: transfer/sign failed; see logs. |
 
 ### Balance gate & rate limiting
 
