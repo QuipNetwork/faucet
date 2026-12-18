@@ -143,6 +143,10 @@ pub fn init() -> Startup {
 /// selected implicitly and changes nothing for the faucet's WSS connection.
 /// `install_default` errors only when a provider is already installed, which is
 /// not a problem worth reporting.
+///
+/// rustls 0.23.48 deprecates the ring provider (it has no post-quantum key
+/// exchange); the `allow` keeps ring, for the reason above.
+#[allow(deprecated)]
 fn install_crypto_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
