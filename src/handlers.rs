@@ -1,6 +1,6 @@
 //! axum HTTP handlers: `/health`, `/request` (faucet mints), `/sign` (pool signs).
 
-use std::sync::Arc;
+use std::{future::Future, sync::Arc};
 
 use axum::{extract::State, http::StatusCode, Json};
 use quip_protocol_runtime::AccountId;
@@ -109,7 +109,32 @@ fn map_gate(decision: &GateDecision) -> Option<Reply> {
     }
 }
 
+/// Run a request in a task of its own, and wait for its reply.
+///
+/// axum drops a handler at its next `await` when the caller hangs up. A drip waits
+/// up to `drip_confirm_timeout` for a block, so callers with a shorter timeout do
+/// that routinely, and everything after the wait was skipped: the destination
+/// stayed reserved, and so refused as "in flight", until a restart, and the
+/// transfer that had already been submitted never got its "funded" log line (QUI-2860).
+/// Dropping a `JoinHandle` detaches the task instead of stopping it.
+async fn run_to_end(
+    route: &'static str,
+    work: impl Future<Output = Reply> + Send + 'static,
+) -> Reply {
+    tokio::spawn(work).await.unwrap_or_else(|join_err| {
+        error!(route, "request task failed: {join_err}");
+        err(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "request failed; see faucet logs",
+        )
+    })
+}
+
 pub async fn request(State(state): State<Arc<AppState>>, Json(req): Json<FundRequest>) -> Reply {
+    run_to_end("/request", handle_request(state, req)).await
+}
+
+async fn handle_request(state: Arc<AppState>, req: FundRequest) -> Reply {
     let (account, key, amount) = match validate(&req, state.cfg.amount, state.cfg.max_amount()) {
         Ok(parsed) => parsed,
         Err(resp) => return resp,
@@ -153,6 +178,10 @@ pub async fn request(State(state): State<Arc<AppState>>, Json(req): Json<FundReq
 }
 
 pub async fn sign(State(state): State<Arc<AppState>>, Json(req): Json<FundRequest>) -> Reply {
+    run_to_end("/sign", handle_sign(state, req)).await
+}
+
+async fn handle_sign(state: Arc<AppState>, req: FundRequest) -> Reply {
     let (account, key, amount) = match validate(&req, state.cfg.amount, state.cfg.max_amount()) {
         Ok(parsed) => parsed,
         Err(resp) => return resp,
@@ -220,7 +249,65 @@ pub async fn sign(State(state): State<Arc<AppState>>, Json(req): Json<FundReques
 
 #[cfg(test)]
 mod tests {
+    use std::{io::Write, net::TcpStream, time::Duration};
+
+    use axum::{routing::post, Router};
+    use tokio::sync::mpsc;
+
     use super::*;
+
+    /// Serve one route whose work reports when it starts and when it ends, hang up
+    /// on it halfway, and tell whether the work still got to its end.
+    async fn ends_after_hangup(detached: bool) -> bool {
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        let app = Router::new().route(
+            "/",
+            post(move || {
+                let work = async move {
+                    tx.send("started").expect("test is listening");
+                    tokio::time::sleep(Duration::from_millis(300)).await;
+                    tx.send("ended").expect("test is listening");
+                    err(StatusCode::OK, "")
+                };
+                async move {
+                    if detached {
+                        run_to_end("/", work).await
+                    } else {
+                        work.await
+                    }
+                }
+            }),
+        );
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind");
+        let addr = listener.local_addr().expect("addr");
+        let server = tokio::spawn(async move { axum::serve(listener, app).await });
+
+        let mut caller = TcpStream::connect(addr).expect("connect");
+        caller
+            .write_all(b"POST / HTTP/1.1\r\nhost: faucet\r\ncontent-length: 0\r\n\r\n")
+            .expect("send");
+        assert_eq!(rx.recv().await, Some("started"));
+        drop(caller);
+
+        let ended = tokio::time::timeout(Duration::from_secs(2), rx.recv()).await;
+        server.abort();
+        matches!(ended, Ok(Some("ended")))
+    }
+
+    #[tokio::test(flavor = "multi_thread")]
+    async fn a_request_ends_even_if_its_caller_hangs_up() {
+        // The first line is why `run_to_end` exists: without it, axum stops the work.
+        assert!(!ends_after_hangup(false).await);
+        assert!(ends_after_hangup(true).await);
+    }
+
+    #[tokio::test]
+    async fn a_request_that_panics_answers_500() {
+        let reply = run_to_end("/", async { panic!("on purpose") }).await;
+        assert_eq!(reply.0, StatusCode::INTERNAL_SERVER_ERROR);
+    }
 
     #[test]
     fn parse_dest_accepts_ss58() {
