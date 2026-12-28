@@ -94,9 +94,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-core"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e88cf3d065edfb29a13278215b8521d3ef72a41e2432e019c1f0dd8e30649a5d"
+checksum = "5938036b00e238084efd07d966c465dae6c4b9bb40c1f597069a3e06fb6535a3"
 dependencies = [
  "alloy-dyn-abi",
  "alloy-json-abi",
@@ -107,9 +107,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-dyn-abi"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9f1a3f2206f2ba4206fdeeddce6640eed3e26b8a13ac41444adb66b76d8e650"
+checksum = "487930810161f9a8473fb7c6e03a8f79d53894fcf3864dc030e05607817ac251"
 dependencies = [
  "alloy-json-abi",
  "alloy-primitives",
@@ -199,9 +199,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-json-abi"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "208699c66c453fbb4c50d2e602f8ceff8a5f1fa48ac8b6ee3b6357fdc93da311"
+checksum = "c69358905073c5005eb49d2b3d252ae9a391778d32cb74fb0a4569df9e0f4faf"
 dependencies = [
  "alloy-primitives",
  "alloy-sol-type-parser",
@@ -211,9 +211,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-primitives"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c902f0ca3f8353c41e3e1ec3cf26be49412525bc48ab9d3c4710d7be4f01832"
+checksum = "bd254868e6760bcd7f113827296e1e8a0172c3c54940b84f0e206713c233891c"
 dependencies = [
  "alloy-rlp",
  "bytes",
@@ -227,7 +227,6 @@ dependencies = [
  "itoa",
  "k256",
  "keccak-asm",
- "paste",
  "proptest",
  "rand 0.9.4",
  "rapidhash",
@@ -273,23 +272,23 @@ dependencies = [
 
 [[package]]
 name = "alloy-sol-macro"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fdcbd48d60e029be4a325c3a2f1312761caea4ed249f18ba9e8ed24ca1bf01e6"
+checksum = "373f2d0b176589b80dedd958a689752d3f710b087503dbd7d4d70296a8dbbb83"
 dependencies = [
  "alloy-sol-macro-expander",
  "alloy-sol-macro-input",
  "proc-macro-error3",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.4",
 ]
 
 [[package]]
 name = "alloy-sol-macro-expander"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59c9f7c535f99a7e7b64cc520968b09ed14cec3715572fcc277cfbff602808cd"
+checksum = "dbbbce726c72a0443f0d1a07010e8e4c489e5e0f6b4f92154dd4195a18de453e"
 dependencies = [
  "alloy-sol-macro-input",
  "const-hex",
@@ -298,16 +297,16 @@ dependencies = [
  "proc-macro-error3",
  "proc-macro2",
  "quote",
- "sha3 0.11.0",
- "syn 2.0.117",
+ "syn 3.0.4",
  "syn-solidity",
+ "tiny-keccak",
 ]
 
 [[package]]
 name = "alloy-sol-macro-input"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1abd404fbc12f543823005146b73fd07621bdc0baaa950d26995c543a9d73811"
+checksum = "d4e53415a187677852bb51fe68a2ac1c30bdb49786e4ee473fbb100d19ab8622"
 dependencies = [
  "const-hex",
  "dunce",
@@ -315,15 +314,15 @@ dependencies = [
  "macro-string",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.4",
  "syn-solidity",
 ]
 
 [[package]]
 name = "alloy-sol-type-parser"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40a7fd71864526bfeca8903010d5bb7fd28a0a4f5cc55818304c9cad8f0d63ab"
+checksum = "8e839e276e05769b55744ff314342edeb792434f6e8272354dca1ababbd31383"
 dependencies = [
  "serde",
  "winnow 1.0.3",
@@ -331,9 +330,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-sol-types"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "adfc2ba3fb0e865de4934bcad6d37fc51e9ffcd5294be1322eab38e4494e051b"
+checksum = "1489e47bc5d88964e2679d6535f6b9051e1b546c1cdbf183d9393933460e6bdb"
 dependencies = [
  "alloy-json-abi",
  "alloy-primitives",
@@ -343,9 +342,9 @@ dependencies = [
 
 [[package]]
 name = "alloy-trie"
-version = "0.9.5"
+version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f14b5d9b2c2173980202c6ff470d96e7c5e202c65a9f67884ad565226df7fbb"
+checksum = "70c7c04b6e5a7a2325f53d38c319a47d01c3609b44845ac2801bac9643fe26b9"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -973,9 +972,9 @@ dependencies = [
 
 [[package]]
 name = "ark-vrf"
-version = "0.5.4"
+version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b94e43bbb597f342ffc529cc34ea7d45f315793d1fab0d8382878ec134204dc"
+checksum = "de6fd966733b1b2f8419926f1934f7188792a78e38863247e4374727f6f6366a"
 dependencies = [
  "ark-bls12-381 0.6.0",
  "ark-ec 0.6.0",
@@ -984,7 +983,6 @@ dependencies = [
  "ark-serialize 0.6.0",
  "ark-std 0.6.0",
  "digest 0.10.7",
- "generic-array",
  "sha2 0.10.9",
  "w3f-ring-proof",
  "zeroize",
@@ -1303,8 +1301,8 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "binary-merkle-tree"
-version = "16.1.2"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "17.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "hash-db",
  "log",
@@ -1339,6 +1337,7 @@ dependencies = [
  "rand_core 0.6.4",
  "serde",
  "unicode-normalization",
+ "zeroize",
 ]
 
 [[package]]
@@ -1523,9 +1522,9 @@ dependencies = [
 
 [[package]]
 name = "bounded-collections"
-version = "0.3.2"
+version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dee8eddd066a8825ec5570528e6880471210fd5d88cb6abbe1cfdd51ca249c33"
+checksum = "9925fbf573449ebca0338fb4fb2b674a2955455769ced4ca1b79bc79eafc47c9"
 dependencies = [
  "jam-codec",
  "log",
@@ -1650,15 +1649,6 @@ name = "cesu8"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c"
-
-[[package]]
-name = "cfg-expr"
-version = "0.15.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d067ad48b8650848b989a59a86c6c36a995d02d2bf778d45c3c5d57bc2718f02"
-dependencies = [
- "smallvec",
-]
 
 [[package]]
 name = "cfg-if"
@@ -2573,7 +2563,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2594,7 +2584,7 @@ dependencies = [
 [[package]]
 name = "ethereum-standards"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "alloy-core",
 ]
@@ -2756,12 +2746,11 @@ checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
 
 [[package]]
 name = "fips204"
-version = "0.4.6"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9fb5a367b9846933e271a3c2a992930743f82ae5e8cb7faa780715a80fa0b15"
+checksum = "686fa7143ab7926c3e84a2bbe09714e91c21712da1ad03797faf7d5c6ce5e16f"
 dependencies = [
  "rand_core 0.6.4",
- "sha2 0.10.9",
  "sha3 0.10.9",
  "zeroize",
 ]
@@ -2868,8 +2857,8 @@ dependencies = [
 
 [[package]]
 name = "frame-benchmarking"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "anyhow",
  "frame-support",
@@ -2912,7 +2901,7 @@ dependencies = [
 [[package]]
 name = "frame-election-provider-solution-type"
 version = "13.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2922,8 +2911,8 @@ dependencies = [
 
 [[package]]
 name = "frame-election-provider-support"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-election-provider-solution-type",
  "frame-support",
@@ -2934,13 +2923,12 @@ dependencies = [
  "sp-core",
  "sp-npos-elections",
  "sp-runtime",
- "sp-std",
 ]
 
 [[package]]
 name = "frame-executive"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "aquamarine",
  "frame-support",
@@ -2969,8 +2957,8 @@ dependencies = [
 
 [[package]]
 name = "frame-metadata-hash-extension"
-version = "0.17.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.19.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "array-bytes",
  "const-hex",
@@ -2985,8 +2973,8 @@ dependencies = [
 
 [[package]]
 name = "frame-support"
-version = "49.0.1"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "aquamarine",
  "array-bytes",
@@ -3001,6 +2989,7 @@ dependencies = [
  "k256",
  "log",
  "macro_magic",
+ "once_cell",
  "parity-scale-codec",
  "paste",
  "scale-info",
@@ -3023,15 +3012,15 @@ dependencies = [
  "sp-trie",
  "sp-weights",
  "tt-call",
+ "typeid",
 ]
 
 [[package]]
 name = "frame-support-procedural"
-version = "41.0.1"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "42.1.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "Inflector",
- "cfg-expr",
  "derive-syn-parse",
  "docify",
  "expander",
@@ -3041,14 +3030,14 @@ dependencies = [
  "proc-macro-warning",
  "proc-macro2",
  "quote",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "syn 2.0.117",
 ]
 
 [[package]]
 name = "frame-support-procedural-tools"
 version = "10.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-support-procedural-tools-derive",
  "proc-macro-crate",
@@ -3060,7 +3049,7 @@ dependencies = [
 [[package]]
 name = "frame-support-procedural-tools-derive"
 version = "11.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3069,8 +3058,8 @@ dependencies = [
 
 [[package]]
 name = "frame-system"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "cfg-if",
  "docify",
@@ -3088,8 +3077,8 @@ dependencies = [
 
 [[package]]
 name = "frame-system-benchmarking"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -3102,8 +3091,8 @@ dependencies = [
 
 [[package]]
 name = "frame-system-rpc-runtime-api"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "parity-scale-codec",
@@ -3112,8 +3101,8 @@ dependencies = [
 
 [[package]]
 name = "frame-try-runtime"
-version = "0.55.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.57.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-support",
  "parity-scale-codec",
@@ -3138,9 +3127,9 @@ checksum = "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
 
 [[package]]
 name = "futures"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b147ee9d1f6d097cef9ce628cd2ee62288d963e16fb287bd9286455b241382d"
+checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -3153,9 +3142,9 @@ dependencies = [
 
 [[package]]
 name = "futures-channel"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07bbe89c50d7a535e539b8c17bc0b49bdb77747034daa8087407d655f3f7cc1d"
+checksum = "b1f9e3d69d39e4862ffed03ed071a76f9a13ba1d9109d355b0f0aa6b15e393c4"
 dependencies = [
  "futures-core",
  "futures-sink",
@@ -3163,15 +3152,15 @@ dependencies = [
 
 [[package]]
 name = "futures-core"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d"
+checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
 
 [[package]]
 name = "futures-executor"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "baf29c38818342a3b26b5b923639e7b1f4a61fc5e76102d4b1981c6dc7a7579d"
+checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
 dependencies = [
  "futures-core",
  "futures-task",
@@ -3180,9 +3169,9 @@ dependencies = [
 
 [[package]]
 name = "futures-io"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cecba35d7ad927e23624b22ad55235f2239cfa44fd10428eecbeba6d6a717718"
+checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
 
 [[package]]
 name = "futures-lite"
@@ -3199,26 +3188,26 @@ dependencies = [
 
 [[package]]
 name = "futures-macro"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e835b70203e41293343137df5c0664546da5745f82ec9b84d40be8336958447b"
+checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.4",
 ]
 
 [[package]]
 name = "futures-sink"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c39754e157331b013978ec91992bde1ac089843443c49cbc7f46150b0fad0893"
+checksum = "1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d"
 
 [[package]]
 name = "futures-task"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393"
+checksum = "cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd"
 
 [[package]]
 name = "futures-timer"
@@ -3228,9 +3217,9 @@ checksum = "af43fadb8a98512d547e37b4e92e0ced13e205c061b87b4623eff01d918d6968"
 
 [[package]]
 name = "futures-util"
-version = "0.3.32"
+version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6"
+checksum = "0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -3364,9 +3353,9 @@ dependencies = [
 
 [[package]]
 name = "hash-db"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e7d7786361d7425ae2fe4f9e407eb0efaa0840f5212d109cc018c40c35c6ab4"
+checksum = "b8f310bc3dffea73a56cd6d9e0cf9dab130e6f117d47903f382b962eb96886da"
 
 [[package]]
 name = "hash256-std-hasher"
@@ -3433,6 +3422,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 dependencies = [
  "allocator-api2",
+ "equivalent",
  "foldhash 0.2.0",
  "serde",
  "serde_core",
@@ -4146,12 +4136,23 @@ version = "0.24.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72c4b1f204b655b36b24dc4939af20366c649431d4711863bbbae5c495f3eeb4"
 dependencies = [
- "jsonrpsee-client-transport",
- "jsonrpsee-core",
+ "jsonrpsee-core 0.24.11",
  "jsonrpsee-proc-macros",
- "jsonrpsee-types",
- "jsonrpsee-ws-client",
+ "jsonrpsee-types 0.24.11",
+ "jsonrpsee-ws-client 0.24.11",
  "tracing",
+]
+
+[[package]]
+name = "jsonrpsee"
+version = "0.26.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3769133682899672859b79e20d975ce26a5dd04cf945162de29c094eef217ea2"
+dependencies = [
+ "jsonrpsee-client-transport 0.26.2",
+ "jsonrpsee-core 0.26.2",
+ "jsonrpsee-types 0.26.2",
+ "jsonrpsee-ws-client 0.26.2",
 ]
 
 [[package]]
@@ -4163,13 +4164,36 @@ dependencies = [
  "base64",
  "futures-util",
  "http",
- "jsonrpsee-core",
+ "jsonrpsee-core 0.24.11",
  "pin-project",
  "rustls",
  "rustls-pki-types",
  "rustls-platform-verifier 0.5.3",
  "soketto",
  "thiserror 1.0.69",
+ "tokio",
+ "tokio-rustls",
+ "tokio-util",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "jsonrpsee-client-transport"
+version = "0.26.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "112f94667ecbb991e8740d95648b5f59420dc265dbb078e56906bf629caa3e83"
+dependencies = [
+ "base64",
+ "futures-util",
+ "http",
+ "jsonrpsee-core 0.26.2",
+ "pin-project",
+ "rustls",
+ "rustls-pki-types",
+ "rustls-platform-verifier 0.5.3",
+ "soketto",
+ "thiserror 2.0.18",
  "tokio",
  "tokio-rustls",
  "tokio-util",
@@ -4186,7 +4210,7 @@ dependencies = [
  "async-trait",
  "futures-timer",
  "futures-util",
- "jsonrpsee-types",
+ "jsonrpsee-types 0.24.11",
  "pin-project",
  "rustc-hash 2.1.2",
  "serde",
@@ -4194,6 +4218,28 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "tokio-stream",
+ "tracing",
+]
+
+[[package]]
+name = "jsonrpsee-core"
+version = "0.26.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c49b1d295df10c352966ec9840127498707171fe59904d0bfaf0f3809737099"
+dependencies = [
+ "async-trait",
+ "futures-timer",
+ "futures-util",
+ "http",
+ "jsonrpsee-types 0.26.2",
+ "pin-project",
+ "rustc-hash 2.1.2",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+ "tokio",
+ "tokio-stream",
+ "tower",
  "tracing",
 ]
 
@@ -4223,15 +4269,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "jsonrpsee-types"
+version = "0.26.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1a7204cbc9d1e6981affdf013033224d6cb5e4175b89474f812bc418752b6e58"
+dependencies = [
+ "http",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.18",
+]
+
+[[package]]
 name = "jsonrpsee-ws-client"
 version = "0.24.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9df5bd5c38c0906a6e8b3a38c8c22cc8525fda25fd1a03a3fe010686aea66b70"
 dependencies = [
  "http",
- "jsonrpsee-client-transport",
- "jsonrpsee-core",
- "jsonrpsee-types",
+ "jsonrpsee-client-transport 0.24.11",
+ "jsonrpsee-core 0.24.11",
+ "jsonrpsee-types 0.24.11",
+ "url",
+]
+
+[[package]]
+name = "jsonrpsee-ws-client"
+version = "0.26.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "18458bb6f13042c6cd91d6d49950be7967a06a54a7f4975701dae9f059e5a5cb"
+dependencies = [
+ "http",
+ "jsonrpsee-client-transport 0.26.2",
+ "jsonrpsee-core 0.26.2",
+ "jsonrpsee-types 0.26.2",
+ "tower",
  "url",
 ]
 
@@ -4449,13 +4521,13 @@ dependencies = [
 
 [[package]]
 name = "macro-string"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59a9dbbfc75d2688ed057456ce8a3ee3f48d12eec09229f560f3643b9f275653"
+checksum = "6e7b3a5bbb2f63aaa223a671ea1bd0e7bc16bd30ce387324cf63995deaddbbd2"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.4",
 ]
 
 [[package]]
@@ -4508,11 +4580,11 @@ dependencies = [
 
 [[package]]
 name = "matchers"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8263075bb86c5a1b1427b5ae862e8889656f126e9f77c484496e8b47cf5c5558"
+checksum = "d1525a2a28c7f4fa0fc98bb91ae755d1e2d1505079e05539e35bc876b5d65ae9"
 dependencies = [
- "regex-automata 0.1.10",
+ "regex-automata",
 ]
 
 [[package]]
@@ -4539,11 +4611,11 @@ checksum = "88904434abc2901f197fe8cc55f0445e7ded921dba5911dad2e2b39b48e663c4"
 
 [[package]]
 name = "memory-db"
-version = "0.34.0"
+version = "0.35.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e300c54e3239a86f9c61cc63ab0f03862eb40b1c6e065dc6fd6ceaeff6da93d"
+checksum = "69736002c0e8dab5d44bcdc06144ebc0160ac56316eb6546670de562d4e02b93"
 dependencies = [
- "foldhash 0.1.5",
+ "foldhash 0.2.0",
  "hash-db",
  "hashbrown 0.15.5",
 ]
@@ -4660,12 +4732,11 @@ dependencies = [
 
 [[package]]
 name = "nu-ansi-term"
-version = "0.46.0"
+version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77a8165726e8236064dbb45459242600304b42a5ea24ee2948e18e023bf7ba84"
+checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "overload",
- "winapi",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4867,7 +4938,7 @@ dependencies = [
  "opentelemetry",
  "tracing",
  "tracing-core",
- "tracing-subscriber 0.3.19",
+ "tracing-subscriber 0.3.24",
 ]
 
 [[package]]
@@ -4933,12 +5004,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
-name = "overload"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b15813163c1d831bf4a13c3610c05c0d03b39feb07f7e09fa234dac9b15aaf39"
-
-[[package]]
 name = "owo-colors"
 version = "4.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4958,8 +5023,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-authorship"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -4971,8 +5036,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-babe"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -4994,8 +5059,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-balances"
-version = "51.0.2"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "53.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -5010,8 +5075,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-collective"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -5027,8 +5092,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-election-provider-multi-block"
-version = "0.12.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.16.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -5043,13 +5108,12 @@ dependencies = [
  "sp-io",
  "sp-npos-elections",
  "sp-runtime",
- "sp-std",
 ]
 
 [[package]]
 name = "pallet-emission-controller"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5063,8 +5127,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-evm-chain-id"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -5074,8 +5138,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-faucet-ops"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5090,8 +5154,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-grandpa"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5112,8 +5176,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-membership"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5128,8 +5192,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-miner-registry"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5145,8 +5209,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-multisig"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -5156,8 +5220,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-offences"
-version = "48.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "50.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -5171,8 +5235,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-proxy"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "polkadot-sdk-frame",
@@ -5181,26 +5245,28 @@ dependencies = [
 
 [[package]]
 name = "pallet-quantum-compute-mempool"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
  "frame-system",
+ "log",
  "pallet-balances",
  "parity-scale-codec",
  "quantum-validation",
  "scale-info",
  "sp-api",
  "sp-core",
+ "sp-io",
  "sp-runtime",
  "xqvm",
 ]
 
 [[package]]
 name = "pallet-quantum-pow"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "blake3",
  "frame-benchmarking",
@@ -5220,8 +5286,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-revive"
-version = "0.20.2"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.25.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "alloy-consensus",
  "alloy-core",
@@ -5262,7 +5328,7 @@ dependencies = [
  "sp-consensus-babe",
  "sp-consensus-slots",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "sp-io",
  "sp-runtime",
  "sp-version",
@@ -5272,8 +5338,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-revive-fixtures"
-version = "0.16.2"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.20.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "alloy-core",
  "anyhow",
@@ -5290,7 +5356,7 @@ dependencies = [
 [[package]]
 name = "pallet-revive-proc-macro"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -5299,8 +5365,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-revive-types"
-version = "0.2.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.4.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "alloy-core",
  "derive_more 0.99.20",
@@ -5322,8 +5388,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-revive-uapi"
-version = "0.15.4"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.16.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "alloy-core",
  "bitflags 1.3.2",
@@ -5337,8 +5403,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-session"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -5359,8 +5425,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-slash-policy"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -5374,8 +5440,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-staking"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -5395,8 +5461,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-timestamp"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -5413,8 +5479,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-transaction-payment"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5429,8 +5495,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-transaction-payment-rpc-runtime-api"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "pallet-transaction-payment",
  "parity-scale-codec",
@@ -5441,8 +5507,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-utility"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5456,8 +5522,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-validator-admission"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5470,8 +5536,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-vesting"
-version = "50.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "52.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5484,8 +5550,8 @@ dependencies = [
 
 [[package]]
 name = "pallet-xqvm"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5498,9 +5564,9 @@ dependencies = [
 
 [[package]]
 name = "parity-scale-codec"
-version = "3.7.5"
+version = "3.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "799781ae679d79a948e13d4824a40970bfa500058d245760dd857301059810fa"
+checksum = "2a15486ac3b3e700d322ae8528a4f2da4e15f21e4db68ecc2ad7b7978eeba432"
 dependencies = [
  "arrayvec 0.7.6",
  "bitvec",
@@ -5515,9 +5581,9 @@ dependencies = [
 
 [[package]]
 name = "parity-scale-codec-derive"
-version = "3.7.5"
+version = "3.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34b4653168b563151153c9e4c08ebed57fb8262bebfa79711552fa983c623e7a"
+checksum = "21235ed2021b62c17968d8504a222be274eef05c4fcbed33c3fc19327f928b12"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -5722,8 +5788,8 @@ checksum = "19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e"
 
 [[package]]
 name = "polkadot-sdk-frame"
-version = "0.19.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.21.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "frame-benchmarking",
@@ -5743,7 +5809,6 @@ dependencies = [
  "sp-consensus-aura",
  "sp-consensus-grandpa",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
  "sp-genesis-builder",
  "sp-inherents",
  "sp-io",
@@ -5758,9 +5823,9 @@ dependencies = [
 
 [[package]]
 name = "polkavm"
-version = "0.35.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e169701bf52ffe9abafea76f0519d526c736a4deea7e2cd70fc51b3bbf1ba81"
+checksum = "2ad8d3c9f1c44aa8c596243b1525ef379a2fd2ca5b98b2170b5aaed092ace572"
 dependencies = [
  "libc",
  "log",
@@ -5772,18 +5837,18 @@ dependencies = [
 
 [[package]]
 name = "polkavm-assembler"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6dddb5cf523ca1c8de5a1a265438aa0e96fbf812e9f90a2f300a4c550bd8a9e9"
+checksum = "c4307946f8468993c33899720975e1e8e5f6950bc6d41a9b95ac7ec090992519"
 dependencies = [
  "log",
 ]
 
 [[package]]
 name = "polkavm-common"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b20e5a47dd9ad7bb43013676a18074fca2573dd8270774a7d2ad286b57bc710f"
+checksum = "2ef35bc7f93dff55723e05cde93c618a2ba4bba2b92947136091220671fe8718"
 dependencies = [
  "blake3",
  "log",
@@ -5793,18 +5858,18 @@ dependencies = [
 
 [[package]]
 name = "polkavm-derive"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "80796823e852d4ff90857dd184162ce3b5de739b34495aadef69d381005dcc5d"
+checksum = "bc9e460fcd402d621d38bb36547aa4f4bdb1e726fc66461352c2bc2b9cfa2d4b"
 dependencies = [
  "polkavm-derive-impl-macro",
 ]
 
 [[package]]
 name = "polkavm-derive-impl"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8eede5680fbaac211c5e5f78cd2fa55456eba819a0c02dc5ca08b3327268ff5"
+checksum = "aaf470f87d5fb45dfa3e8a5f3d07e16ddf8322b7aef43bee004d5238aa63bb72"
 dependencies = [
  "polkavm-common",
  "proc-macro2",
@@ -5814,9 +5879,9 @@ dependencies = [
 
 [[package]]
 name = "polkavm-derive-impl-macro"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d345f00a91917abae726812c5a8683da571412f22ce6a523cfcdfea66f8459a9"
+checksum = "313d4d5f7f592ca7e73db3d03915788aadded0093930a16a843c0e21a3ef7bc8"
 dependencies = [
  "polkavm-derive-impl",
  "syn 2.0.117",
@@ -5824,9 +5889,9 @@ dependencies = [
 
 [[package]]
 name = "polkavm-linker"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96b5c8083bf6c33ff0d9254bbe500872c18a82f2801c5879693f10c16816275e"
+checksum = "8068b9b96e228d96c92ec1844eaa527e42015c9ba82b27414f5ea1ca4239c888"
 dependencies = [
  "dirs",
  "gimli 0.31.1",
@@ -5840,9 +5905,9 @@ dependencies = [
 
 [[package]]
 name = "polkavm-linux-raw"
-version = "0.35.0"
+version = "0.38.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7689d791c6ab52782217ae904d0f5eb7b7cc125a90eb085069d38c15f5d5a53c"
+checksum = "2ccde7555db1eb513da81c4bcc036ad0e2eca56aaff74fb477a04a3025883e26"
 
 [[package]]
 name = "polling"
@@ -5910,20 +5975,25 @@ dependencies = [
 
 [[package]]
 name = "pqhybridsign"
-version = "0.1.0"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6451af32d85eac7827d3d03eb2319579051bc891394c994316a8db33b66a16ab"
+checksum = "36d4ebee94622e37d93d18edb0d8eb3c2cc6b1d63e761d41dceed039efdf1769"
 dependencies = [
+ "bip39",
+ "blake2",
  "curve25519-dalek",
  "ed25519-zebra",
  "fips204",
  "fn-dsa",
  "hkdf",
+ "hmac 0.12.1",
  "merlin",
  "rand_core 0.6.4",
  "schnorrkel",
  "sha2 0.10.9",
+ "sha3 0.10.9",
  "subtle",
+ "unicode-normalization",
  "zeroize",
 ]
 
@@ -6094,7 +6164,7 @@ dependencies = [
  "rand 0.9.4",
  "rand_chacha 0.9.0",
  "rand_xorshift",
- "regex-syntax 0.8.11",
+ "regex-syntax",
  "unarray",
 ]
 
@@ -6123,8 +6193,8 @@ dependencies = [
 
 [[package]]
 name = "quantum-validation"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "blake3",
  "ising-generators",
@@ -6140,8 +6210,9 @@ dependencies = [
 [[package]]
 name = "quip-crypto-primitives"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
+ "array-bytes",
  "hkdf",
  "parity-scale-codec",
  "pqhybridsign",
@@ -6150,6 +6221,7 @@ dependencies = [
  "sha2 0.10.9",
  "sp-application-crypto",
  "sp-core",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "sp-io",
  "zeroize",
 ]
@@ -6157,7 +6229,7 @@ dependencies = [
 [[package]]
 name = "quip-crypto-primitives-core"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "ed25519-zebra",
  "fips204",
@@ -6178,7 +6250,7 @@ dependencies = [
  "clap",
  "frame-system",
  "hex",
- "jsonrpsee",
+ "jsonrpsee 0.24.11",
  "opentelemetry",
  "opentelemetry-appender-tracing",
  "opentelemetry-otlp",
@@ -6195,18 +6267,18 @@ dependencies = [
  "serde",
  "serde_json",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "sp-io",
  "sp-runtime",
  "tokio",
  "tracing",
- "tracing-subscriber 0.3.19",
+ "tracing-subscriber 0.3.24",
 ]
 
 [[package]]
 name = "quip-protocol-runtime"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -6217,6 +6289,7 @@ dependencies = [
  "frame-system-benchmarking",
  "frame-system-rpc-runtime-api",
  "frame-try-runtime",
+ "log",
  "pallet-authorship",
  "pallet-babe",
  "pallet-balances",
@@ -6274,8 +6347,8 @@ dependencies = [
 
 [[package]]
 name = "quip-transaction-crypto"
-version = "0.5.1"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+version = "0.5.2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -6289,13 +6362,12 @@ dependencies = [
 [[package]]
 name = "quip-transaction-crypto-core"
 version = "0.1.0"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.1#b23738ab13cf04ae451518f4dcb3ddaaef2909d2"
+source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?rev=f1a989e44f4a128ffbc0047cf57ad416113edfbc#f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 dependencies = [
- "bip39",
  "blake2",
+ "fn-dsa",
  "parity-scale-codec",
  "pqhybridsign",
- "substrate-bip39 0.6.1",
  "zeroize",
 ]
 
@@ -6473,17 +6545,8 @@ checksum = "f1292b7759ae1cb9ec195452d1390a074f0cd8541ab7a5a8c31cd6db45d4a6ba"
 dependencies = [
  "aho-corasick",
  "memchr",
- "regex-automata 0.4.14",
- "regex-syntax 0.8.11",
-]
-
-[[package]]
-name = "regex-automata"
-version = "0.1.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c230d73fb8d8c1b9c0b3135c5142a8acee3a0558fb8db5cf1cb65f8d7862132"
-dependencies = [
- "regex-syntax 0.6.29",
+ "regex-automata",
+ "regex-syntax",
 ]
 
 [[package]]
@@ -6494,14 +6557,8 @@ checksum = "6e1dd4122fc1595e8162618945476892eefca7b88c52820e74af6262213cae8f"
 dependencies = [
  "aho-corasick",
  "memchr",
- "regex-syntax 0.8.11",
+ "regex-syntax",
 ]
-
-[[package]]
-name = "regex-syntax"
-version = "0.6.29"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f162c6dd7b008981e4d40210aca20b4bd0f9b60ca9271061b07f78537722f2e1"
 
 [[package]]
 name = "regex-syntax"
@@ -6887,7 +6944,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6965,7 +7022,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs 1.0.12",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7648,6 +7705,7 @@ checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
 dependencies = [
  "digest 0.10.7",
  "keccak 0.1.6",
+ "zeroize",
 ]
 
 [[package]]
@@ -7923,8 +7981,8 @@ dependencies = [
 
 [[package]]
 name = "sp-api"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "hash-db",
@@ -7945,8 +8003,8 @@ dependencies = [
 
 [[package]]
 name = "sp-api-proc-macro"
-version = "15.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "29.0.2"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "Inflector",
  "blake2",
@@ -7959,8 +8017,8 @@ dependencies = [
 
 [[package]]
 name = "sp-application-crypto"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -7971,8 +8029,8 @@ dependencies = [
 
 [[package]]
 name = "sp-arithmetic"
-version = "29.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "23.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "docify",
  "integer-sqrt",
@@ -7985,8 +8043,8 @@ dependencies = [
 
 [[package]]
 name = "sp-block-builder"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "sp-api",
@@ -7996,8 +8054,8 @@ dependencies = [
 
 [[package]]
 name = "sp-consensus-aura"
-version = "0.50.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.52.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -8012,8 +8070,8 @@ dependencies = [
 
 [[package]]
 name = "sp-consensus-babe"
-version = "0.50.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.52.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -8031,8 +8089,8 @@ dependencies = [
 
 [[package]]
 name = "sp-consensus-grandpa"
-version = "31.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "33.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "finality-grandpa",
  "log",
@@ -8049,8 +8107,8 @@ dependencies = [
 
 [[package]]
 name = "sp-consensus-slots"
-version = "0.50.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.52.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -8060,8 +8118,8 @@ dependencies = [
 
 [[package]]
 name = "sp-core"
-version = "28.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "45.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "ark-vrf",
  "array-bytes",
@@ -8088,17 +8146,16 @@ dependencies = [
  "rand 0.8.6",
  "scale-info",
  "schnorrkel",
- "secp256k1 0.28.2",
  "secrecy 0.8.0",
  "serde",
  "sha2 0.10.9",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "sp-debug-derive",
  "sp-externalities",
  "sp-std",
  "sp-storage",
  "ss58-registry",
- "substrate-bip39 0.4.7",
+ "substrate-bip39",
  "thiserror 1.0.69",
  "tracing",
  "w3f-bls",
@@ -8122,7 +8179,7 @@ dependencies = [
 [[package]]
 name = "sp-crypto-hashing"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "blake2b_simd",
  "byteorder",
@@ -8135,17 +8192,17 @@ dependencies = [
 [[package]]
 name = "sp-crypto-hashing-proc-macro"
 version = "0.1.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "quote",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "syn 2.0.117",
 ]
 
 [[package]]
 name = "sp-debug-derive"
 version = "14.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "proc-macro-warning",
  "proc-macro2",
@@ -8155,8 +8212,8 @@ dependencies = [
 
 [[package]]
 name = "sp-externalities"
-version = "0.25.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.36.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "environmental",
  "parity-scale-codec",
@@ -8165,8 +8222,8 @@ dependencies = [
 
 [[package]]
 name = "sp-genesis-builder"
-version = "0.25.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.27.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -8177,8 +8234,8 @@ dependencies = [
 
 [[package]]
 name = "sp-inherents"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "async-trait",
  "impl-trait-for-tuples",
@@ -8190,8 +8247,8 @@ dependencies = [
 
 [[package]]
 name = "sp-io"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "bytes",
  "docify",
@@ -8203,7 +8260,7 @@ dependencies = [
  "rustversion",
  "secp256k1 0.28.2",
  "sp-core",
- "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0)",
+ "sp-crypto-hashing 0.1.0 (git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0)",
  "sp-externalities",
  "sp-keystore",
  "sp-runtime-interface",
@@ -8216,8 +8273,8 @@ dependencies = [
 
 [[package]]
 name = "sp-keyring"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "sp-core",
  "sp-runtime",
@@ -8226,8 +8283,8 @@ dependencies = [
 
 [[package]]
 name = "sp-keystore"
-version = "0.34.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.51.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "parking_lot",
@@ -8238,7 +8295,7 @@ dependencies = [
 [[package]]
 name = "sp-maybe-compressed-blob"
 version = "11.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "thiserror 1.0.69",
  "zstd",
@@ -8247,7 +8304,7 @@ dependencies = [
 [[package]]
 name = "sp-metadata-ir"
 version = "0.6.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "derive-where",
  "frame-metadata",
@@ -8257,9 +8314,10 @@ dependencies = [
 
 [[package]]
 name = "sp-npos-elections"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
+ "log",
  "parity-scale-codec",
  "scale-info",
  "serde",
@@ -8270,8 +8328,8 @@ dependencies = [
 
 [[package]]
 name = "sp-offchain"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "sp-api",
  "sp-core",
@@ -8280,17 +8338,16 @@ dependencies = [
 
 [[package]]
 name = "sp-panic-handler"
-version = "13.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "13.1.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "backtrace",
- "regex",
 ]
 
 [[package]]
 name = "sp-runtime"
-version = "49.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "51.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "binary-merkle-tree",
  "bytes",
@@ -8320,8 +8377,8 @@ dependencies = [
 
 [[package]]
 name = "sp-runtime-interface"
-version = "37.0.1"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "39.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "bytes",
  "impl-trait-for-tuples",
@@ -8338,7 +8395,7 @@ dependencies = [
 [[package]]
 name = "sp-runtime-interface-proc-macro"
 version = "17.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "Inflector",
  "expander",
@@ -8350,8 +8407,8 @@ dependencies = [
 
 [[package]]
 name = "sp-session"
-version = "46.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "48.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "scale-info",
@@ -8364,8 +8421,8 @@ dependencies = [
 
 [[package]]
 name = "sp-staking"
-version = "46.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "48.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "impl-trait-for-tuples",
  "parity-scale-codec",
@@ -8377,10 +8434,12 @@ dependencies = [
 
 [[package]]
 name = "sp-state-machine"
-version = "0.54.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "0.56.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
+ "foldhash 0.1.5",
  "hash-db",
+ "indexmap 2.14.0",
  "log",
  "parity-scale-codec",
  "parking_lot",
@@ -8398,12 +8457,12 @@ dependencies = [
 [[package]]
 name = "sp-std"
 version = "14.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 
 [[package]]
 name = "sp-storage"
 version = "19.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "impl-serde",
  "parity-scale-codec",
@@ -8414,8 +8473,8 @@ dependencies = [
 
 [[package]]
 name = "sp-timestamp"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "async-trait",
  "parity-scale-codec",
@@ -8427,19 +8486,19 @@ dependencies = [
 [[package]]
 name = "sp-tracing"
 version = "16.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "regex",
  "tracing",
  "tracing-core",
- "tracing-subscriber 0.3.19",
+ "tracing-subscriber 0.3.24",
 ]
 
 [[package]]
 name = "sp-transaction-pool"
-version = "44.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "46.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "sp-api",
  "sp-runtime",
@@ -8447,13 +8506,13 @@ dependencies = [
 
 [[package]]
 name = "sp-trie"
-version = "47.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "49.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "ahash",
  "foldhash 0.1.5",
  "hash-db",
- "hashbrown 0.15.5",
+ "hashbrown 0.17.1",
  "memory-db",
  "nohash-hasher",
  "parity-scale-codec",
@@ -8472,8 +8531,8 @@ dependencies = [
 
 [[package]]
 name = "sp-version"
-version = "47.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "49.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "impl-serde",
  "parity-scale-codec",
@@ -8491,7 +8550,7 @@ dependencies = [
 [[package]]
 name = "sp-version-proc-macro"
 version = "13.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "parity-scale-codec",
  "proc-macro-warning",
@@ -8503,7 +8562,7 @@ dependencies = [
 [[package]]
 name = "sp-wasm-interface"
 version = "20.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "anyhow",
  "impl-trait-for-tuples",
@@ -8513,12 +8572,13 @@ dependencies = [
 
 [[package]]
 name = "sp-weights"
-version = "37.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "27.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "bounded-collections",
  "parity-scale-codec",
  "scale-info",
+ "schemars 1.2.2",
  "serde",
  "smallvec",
  "sp-arithmetic",
@@ -8618,20 +8678,7 @@ dependencies = [
 [[package]]
 name = "substrate-bip39"
 version = "0.4.7"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
-dependencies = [
- "hmac 0.12.1",
- "pbkdf2",
- "schnorrkel",
- "sha2 0.10.9",
- "zeroize",
-]
-
-[[package]]
-name = "substrate-bip39"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d93affb0135879b1b67cbcf6370a256e1772f9eaaece3899ec20966d67ad0492"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "hmac 0.12.1",
  "pbkdf2",
@@ -8656,7 +8703,7 @@ dependencies = [
 [[package]]
 name = "substrate-prometheus-endpoint"
 version = "0.17.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "http-body-util",
  "hyper",
@@ -8669,8 +8716,8 @@ dependencies = [
 
 [[package]]
 name = "substrate-wasm-builder"
-version = "35.0.0"
-source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.4.0#0340e306204e8275c93a442336e534cde23a653a"
+version = "37.0.0"
+source = "git+https://github.com/QuipNetwork/polkadot-sdk.git?tag=v0.6.0#2783cb5b65d90c1206587dba3a09bd24502f97b6"
 dependencies = [
  "build-helper",
  "cargo_metadata",
@@ -8696,9 +8743,9 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
 name = "subxt"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17c5804c84eb8a6736dab193429963bb50a2e5a33eb82e4b996d010428c827c0"
+checksum = "c5a67bfdccc607684ec2db8dbff6dbfcb72fa0ba10608698d9cc0b3cc452ebe5"
 dependencies = [
  "async-trait",
  "derive-where",
@@ -8735,9 +8782,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-codegen"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1937c78c115792976ccc1715bb3188d408538c77c1042adfbc7f718c0df3f51"
+checksum = "bc5097c4d828a7be2334ec1409b33e604a0b727acf224bcc14cd9a483a7a80f5"
 dependencies = [
  "heck 0.5.0",
  "parity-scale-codec",
@@ -8752,9 +8799,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-lightclient"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8154466fec781c4466fc4489bbab172859af689a99a2ccfd2ac5a55c8fbdfb8b"
+checksum = "c39f681a30b19193f1055f16ce7f430033e0043d6480dc0a2f66ddf1f5f9210e"
 dependencies = [
  "futures",
  "futures-util",
@@ -8769,9 +8816,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-macro"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "201ba29c4ad3cb5b387844bcc50f41467bc9f6f6c28aab1e4648b2c944cac762"
+checksum = "77d22d8350ef5f6b455f09b211be9468c47499778e8d18615a00c12143f7f400"
 dependencies = [
  "darling 0.20.11",
  "parity-scale-codec",
@@ -8786,9 +8833,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-metadata"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "359dd3c5fd2dc4ec70411e7e0bb5ebd4c529acbafc2c932030e3181672b1149f"
+checksum = "cc5c32a26366a6eac132535164b4f0034a5f4d56718f34db6814af7fc5e10f35"
 dependencies = [
  "frame-decode",
  "frame-metadata",
@@ -8803,16 +8850,16 @@ dependencies = [
 
 [[package]]
 name = "subxt-rpcs"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae25b936ce2002aeaf42b8a8c7e3bb8f20dfd9213fec33971163239097bd1d47"
+checksum = "6ef116c2b3f66398bc129dfcf994370bca103286f0a1ca01a21a939532f04c87"
 dependencies = [
  "derive-where",
  "frame-metadata",
  "futures",
  "hex",
  "impl-serde",
- "jsonrpsee",
+ "jsonrpsee 0.26.2",
  "parity-scale-codec",
  "primitive-types 0.13.1",
  "serde",
@@ -8825,9 +8872,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-signer"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "674031b5bed3c7157a64f44133c38b45fb6bf2cd5cc6b2d6cfd839ea13a82ee2"
+checksum = "67c7007c17150d134b8ad5eacb0f780c237ed407a2162f1fa73cd6d2e802df94"
 dependencies = [
  "base64",
  "bip32",
@@ -8855,9 +8902,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-utils-accountid32"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "886f4cf8b1e91d0368616b7cf8a4e257e40c1f1981b6550076e267cb51ada57c"
+checksum = "2a5034edfbd1fdd968da789c78a08a2e8151e29960aaa93cab1b5ed154dc35b0"
 dependencies = [
  "base58",
  "blake2",
@@ -8871,9 +8918,9 @@ dependencies = [
 
 [[package]]
 name = "subxt-utils-fetchmetadata"
-version = "0.50.3"
+version = "0.51.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4102022bea2bf2e9f6eb44f503968819506c53c53fac019943340a6cc2faf1ef"
+checksum = "99143c80bff19d7d6dbe1fbb40a1a1cefa7d022133cf035df18be77ded40e37d"
 dependencies = [
  "hex",
  "parity-scale-codec",
@@ -8936,14 +8983,14 @@ dependencies = [
 
 [[package]]
 name = "syn-solidity"
-version = "1.7.1"
+version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e452eb8cb83fc8b81597eb07c8d39f770d04905af9c5bffce8bea7213df29960"
+checksum = "cce80c16442b5b4203baafbebb00906eb21ddfa69d52ead08556478deed43951"
 dependencies = [
  "paste",
  "proc-macro2",
  "quote",
- "syn 2.0.117",
+ "syn 3.0.4",
 ]
 
 [[package]]
@@ -8982,7 +9029,7 @@ dependencies = [
  "getrandom 0.4.2",
  "once_cell",
  "rustix",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9001,7 +9048,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
 dependencies = [
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9371,14 +9418,14 @@ dependencies = [
 
 [[package]]
 name = "tracing-subscriber"
-version = "0.3.19"
+version = "0.3.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e8189decb5ac0fa7bc8b96b7cb9b2701d60d48805aca84a238004d665fcc4008"
+checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
 dependencies = [
  "matchers",
  "nu-ansi-term",
  "once_cell",
- "regex",
+ "regex-automata",
  "sharded-slab",
  "smallvec",
  "thread_local",
@@ -9390,9 +9437,9 @@ dependencies = [
 
 [[package]]
 name = "trie-db"
-version = "0.32.0"
+version = "0.34.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "559b3902fbd74c14b64ea1690792be25bd5ccd3820f8b6b6228754e00fe3c1d6"
+checksum = "83024008e18236a464367834282e87016547494ac7794f7426d9f4652a31d2cb"
 dependencies = [
  "hash-db",
  "log",
@@ -9402,9 +9449,9 @@ dependencies = [
 
 [[package]]
 name = "trie-root"
-version = "0.18.0"
+version = "0.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4ed310ef5ab98f5fa467900ed906cb9232dd5376597e00fd4cba2a449d06c0b"
+checksum = "6e7ec93f87fc5faa8299e06a0009a1ee286dfe6136f85665b11e1260874031da"
 dependencies = [
  "hash-db",
 ]
@@ -9444,6 +9491,12 @@ name = "twox-hash"
 version = "2.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
+
+[[package]]
+name = "typeid"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc7d623258602320d5c55d1bc22793b57daff0ec7efc270ea7d55ce1d5f5471c"
 
 [[package]]
 name = "typenum"
@@ -9951,7 +10004,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -10383,9 +10436,9 @@ dependencies = [
 
 [[package]]
 name = "xqvm"
-version = "0.5.1"
+version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6801fdce25d5908715b0a27144b7a7ed904fab30dc2c16ae6d06b9d4c8786986"
+checksum = "4023bc8a42918c559eb99f842aaae37184540f4be3d8359597d97d96ff5784de"
 dependencies = [
  "crc32fast",
  "hashbrown 0.15.5",

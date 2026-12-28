@@ -1,15 +1,15 @@
 # Runtime schema
 
-`runtime-121.scale` is SCALE metadata V16 exported from the quip-validator
-v0.5.1 release runtime at `b23738ab13cf04ae451518f4dcb3ddaaef2909d2` (spec 121,
-transaction 7). SDK: QuipNetwork/polkadot-sdk tag `v0.4.0` (stable2609-1).
+`runtime-122.scale` is SCALE metadata V16 exported from the quip-validator
+testnet relaunch runtime at `f1a989e44f4a128ffbc0047cf57ad416113edfbc` (spec 122,
+transaction 8). SDK: QuipNetwork/polkadot-sdk tag `v0.6.0`.
 
-BLAKE2-256: `544107a2bf420a32bace36442cc4478cf856ea265258a4457f8c65b710a94250`.
+BLAKE2-256: `306e2e2f8590570f85394109dd1d5e0b498d34407f40d3073cb3a3edef97282f`.
 
 Regenerate with:
 
 ```sh
-cargo run --locked --example export_metadata -- metadata/runtime-121.scale
+cargo run --locked --example export_metadata -- metadata/runtime-122.scale
 ```
 
 The service consumes the pinned runtime's Rust types directly. This snapshot
@@ -33,3 +33,8 @@ gone in this SDK, so the hash functions now come from `sp-crypto-hashing`.
 Re-pinned to v0.5.1 on 2026-11-17 for runtime 121, enacted on aglais in place (it pauses new XQVM
 program admission). The snapshot differs from the 120 one in one byte, `System.Version.spec_version`.
 The faucet refuses any other spec, so it has to be rebuilt with every runtime upgrade.
+
+Re-pinned on 2026-12-28 for the testnet relaunch on runtime 122 (new genesis). `f1a989e4` is the
+head of quip-validator's CreateX branch, not a release: move the pin to the release commit and
+export again before this ships. Runtime 122 needs the SDK tag `v0.6.0` and `pqhybridsign` 0.2.0.
+A faucet built from here can't serve the current chain, so it goes live with the reset.

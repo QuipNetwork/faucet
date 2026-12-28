@@ -1,4 +1,4 @@
-//! cargo run --locked --example export_metadata -- metadata/runtime-121.scale
+//! cargo run --locked --example export_metadata -- metadata/runtime-122.scale
 use anyhow::{Context, Result};
 use quip_protocol_runtime::{Runtime, RuntimeGenesisConfig};
 use sp_runtime::BuildStorage;

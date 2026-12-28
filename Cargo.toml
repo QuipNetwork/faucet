@@ -13,25 +13,25 @@ path = "src/main.rs"
 # --- Quip runtime + H4 transaction stack (R2). ---
 [dependencies.quip-protocol-runtime]
 git = "ssh://git@gitlab.com/quip.network/quip-validator.git"
-tag = "v0.5.1"
+rev = "f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 default-features = false
 features = ["std"]
 
 [dependencies.quip-transaction-crypto]
 git = "ssh://git@gitlab.com/quip.network/quip-validator.git"
-tag = "v0.5.1"
+rev = "f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 default-features = false
 features = ["std"]
 
 [dependencies.pallet-faucet-ops]
 git = "ssh://git@gitlab.com/quip.network/quip-validator.git"
-tag = "v0.5.1"
+rev = "f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 default-features = false
 features = ["std"]
 
 [dependencies.pallet-emission-controller]
 git = "ssh://git@gitlab.com/quip.network/quip-validator.git"
-tag = "v0.5.1"
+rev = "f1a989e44f4a128ffbc0047cf57ad416113edfbc"
 default-features = false
 features = ["std"]
 
@@ -39,38 +39,38 @@ features = ["std"]
 # so cargo unifies every substrate crate to one commit (no duplicate-type hell). ---
 [dependencies.frame-system]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 features = ["std"]
 
 [dependencies.pallet-balances]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 features = ["std"]
 
 [dependencies.sp-core]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 features = ["std", "serde"]
 
 [dependencies.sp-runtime]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 features = ["std", "serde"]
 
 # sp_core::hashing was removed upstream; the hash functions live in sp-crypto-hashing.
 [dependencies.sp-crypto-hashing]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 
 [dependencies]
-codec = { package = "parity-scale-codec", version = "3.7.5", features = ["derive"] }
+codec = { package = "parity-scale-codec", version = "3.8.0", features = ["derive"] }
 anyhow = "1.0.100"
 clap = { version = "4.5.13", features = ["derive", "env"] }
 jsonrpsee = { version = "0.24.3", features = ["client-core", "ws-client", "macros"] }
 tokio = { version = "1.51.1", features = ["macros", "rt-multi-thread", "time", "sync", "signal"] }
 axum = "0.7"
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 hex = "0.4.3"
@@ -132,5 +132,5 @@ unsafe_code = "forbid"
 
 [dev-dependencies.sp-io]
 git = "https://github.com/QuipNetwork/polkadot-sdk.git"
-tag = "v0.4.0"
+tag = "v0.6.0"
 features = ["std"]
