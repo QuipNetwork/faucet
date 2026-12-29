@@ -53,7 +53,7 @@ services:
     # hybrid account natively from the mnemonic (HybridPair::from_string), so
     # there is no patched image and no master-seed derivation step.
     # Pin :sha-<short> instead of :latest for a reproducible deploy.
-    image: registry.gitlab.com/quip.network/faucet:latest
+    image: ghcr.io/quipnetwork/faucet:latest
     args:
       # Ordered failover RPC endpoints: the faucet connects to the first
       # reachable and sticks to it, failing over on transport errors. The
@@ -86,7 +86,7 @@ services:
           - service: caddy
 
   caddy:
-    image: registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3
+    image: ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3
     env:
       - QUIP_HOSTNAME=faucet.testnet.quip.network
       - FAUCET_UPSTREAM=faucet:8087

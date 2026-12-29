@@ -17,7 +17,7 @@ FROM debian:bookworm-slim
 
 LABEL org.opencontainers.image.title="quip-faucet"
 LABEL org.opencontainers.image.description="Concurrent dev faucet for Quip substrate chains."
-LABEL org.opencontainers.image.source="https://gitlab.com/quip.network/faucet"
+LABEL org.opencontainers.image.source="https://github.com/QuipNetwork/faucet"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 # Runtime deps track the Debian base; pinning point versions adds churn
