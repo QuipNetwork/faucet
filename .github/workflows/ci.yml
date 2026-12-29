@@ -10,10 +10,19 @@ on:
 
 permissions: {}
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: faucet-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
+# The Rust jobs run in the Substrate toolchain image that quip-validator builds
+# and publishes from its .gitlab/ci-toolchain.Dockerfile. The tag is the first
+# 16 hex digits of that file's SHA-256. Keep it equal to the pin in
+# quip-validator's ci.yml. The package is private, so its GHCR settings must
+# give this repository read access.
 jobs:
   cargo-test:
     name: cargo test
@@ -21,10 +30,15 @@ jobs:
       github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, linux, amd64, docker]
-    container: ghcr.io/quipnetwork/quip-validator/ci-toolchain:latest
+    container:
+      image: ghcr.io/quipnetwork/quip-validator/ci-toolchain:81c6367d5ad6cc3b
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     timeout-minutes: 60
     permissions:
       contents: read
+      packages: read
     env:
       CARGO_TERM_COLOR: always
       CARGO_HOME: ${{ github.workspace }}/.cargo
@@ -51,10 +65,15 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository) &&
       github.event_name == 'push'
     runs-on: ${{ matrix.runner }}
-    container: ghcr.io/quipnetwork/quip-validator/ci-toolchain:latest
+    container:
+      image: ghcr.io/quipnetwork/quip-validator/ci-toolchain:81c6367d5ad6cc3b
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     timeout-minutes: ${{ matrix.timeout }}
     permissions:
       contents: read
+      packages: read
     strategy:
       fail-fast: false
       matrix:
