@@ -4908,7 +4908,7 @@ dependencies = [
 [[package]]
 name = "pallet-emission-controller"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -4923,7 +4923,7 @@ dependencies = [
 [[package]]
 name = "pallet-evm-chain-id"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-support",
  "frame-system",
@@ -4934,7 +4934,7 @@ dependencies = [
 [[package]]
 name = "pallet-faucet-ops"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -4988,7 +4988,7 @@ dependencies = [
 [[package]]
 name = "pallet-miner-registry"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5041,7 +5041,7 @@ dependencies = [
 [[package]]
 name = "pallet-quantum-compute-mempool"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5059,7 +5059,7 @@ dependencies = [
 [[package]]
 name = "pallet-quantum-pow"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "blake3",
  "frame-benchmarking",
@@ -5219,7 +5219,7 @@ dependencies = [
 [[package]]
 name = "pallet-slash-policy"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -5316,7 +5316,7 @@ dependencies = [
 [[package]]
 name = "pallet-validator-admission"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5344,7 +5344,7 @@ dependencies = [
 [[package]]
 name = "pallet-xqvm"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-support",
@@ -5960,7 +5960,7 @@ dependencies = [
 [[package]]
 name = "quantum-validation"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "blake3",
  "ising-generators",
@@ -6034,7 +6034,7 @@ dependencies = [
 [[package]]
 name = "quip-protocol-runtime"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "frame-benchmarking",
  "frame-election-provider-support",
@@ -6103,7 +6103,7 @@ dependencies = [
 [[package]]
 name = "quip-transaction-crypto"
 version = "0.5.0-rc.2"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "log",
  "parity-scale-codec",
@@ -6117,7 +6117,7 @@ dependencies = [
 [[package]]
 name = "quip-transaction-crypto-core"
 version = "0.1.0"
-source = "git+ssh://git@gitlab.com/quip.network/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
+source = "git+https://github.com/QuipNetwork/quip-validator.git?tag=v0.5.0-rc2#2e7d17e92496a6eb543c20ab7566a65de3d9ed31"
 dependencies = [
  "bip39",
  "blake2",
