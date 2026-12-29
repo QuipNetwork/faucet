@@ -1,0 +1,206 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - "**"
+
+permissions: {}
+
+concurrency:
+  group: faucet-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  cargo-test:
+    name: cargo test
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, amd64, docker]
+    container: ghcr.io/quipnetwork/quip-validator/ci-toolchain:latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_HOME: ${{ github.workspace }}/.cargo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check and test
+        run: |
+          set -euo pipefail
+          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@gitlab.com/quip.network/quip-validator.git"
+          rustup target add wasm32v1-none
+          rustup component add rust-src
+          cargo fmt --all -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+  build-binary:
+    name: binary-${{ matrix.arch }}
+    if: >-
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository) &&
+      github.event_name == 'push'
+    runs-on: ${{ matrix.runner }}
+    container: ghcr.io/quipnetwork/quip-validator/ci-toolchain:latest
+    timeout-minutes: ${{ matrix.timeout }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: [self-hosted, linux, amd64, docker]
+            timeout: 60
+          - arch: arm64
+            runner: [self-hosted, linux, arm64, docker]
+            timeout: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_HOME: ${{ github.workspace }}/.cargo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile release binary
+        run: |
+          set -euo pipefail
+          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@gitlab.com/quip.network/quip-validator.git"
+          rustup target add wasm32v1-none
+          rustup component add rust-src
+          cargo build --release --locked
+          install -m 0755 target/release/quip-faucet quip-faucet
+
+      - name: Upload binary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quip-faucet-${{ matrix.arch }}
+          path: quip-faucet
+          if-no-files-found: error
+          retention-days: 1
+
+  publish-image:
+    name: image-${{ matrix.arch }}
+    needs: build-binary
+    if: >-
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository) &&
+      github.event_name == 'push'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: [self-hosted, linux, amd64, docker]
+          - arch: arm64
+            runner: [self-hosted, linux, arm64, docker]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download binary
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quip-faucet-${{ matrix.arch }}
+          path: .
+
+      - name: Restore binary mode
+        run: |
+          set -euo pipefail
+          chmod 0755 quip-faucet
+
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Primary tag
+        id: tag
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            echo "primary=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "primary=latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          provenance: false
+          sbom: false
+          platforms: linux/${{ matrix.arch }}
+          tags: ghcr.io/quipnetwork/faucet:${{ steps.tag.outputs.primary }}-${{ matrix.arch }}
+
+  manifest:
+    name: manifest
+    needs: publish-image
+    if: >-
+      (github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository) &&
+      github.event_name == 'push'
+    runs-on: [self-hosted, linux, amd64, docker]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Publish manifest list
+        run: |
+          set -euo pipefail
+          image=ghcr.io/quipnetwork/faucet
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            primary="$GITHUB_REF_NAME"
+          else
+            primary=latest
+          fi
+          amd64="${image}:${primary}-amd64"
+          arm64="${image}:${primary}-arm64"
+          publish() {
+            docker buildx imagetools create --tag "$1" "$amd64" "$arm64"
+          }
+          publish "${image}:${primary}"
+          short=$(printf '%s' "$GITHUB_SHA" | cut -c1-8)
+          publish "${image}:sha-${short}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            series=$(printf '%s' "$primary" | grep -oE '^v[0-9]+\.[0-9]+' || true)
+            if [ -n "$series" ]; then
+              publish "${image}:${series}"
+            fi
+          fi
