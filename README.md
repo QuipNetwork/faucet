@@ -134,13 +134,13 @@ override).
 
 ## Run in Docker
 
-The published image (`registry.gitlab.com/quip.network/faucet`, multi-arch
+The published image (`ghcr.io/quipnetwork/faucet`, multi-arch
 linux/amd64 + linux/arm64) runs the Rust faucet binary. Flags map directly to
 its CLI (`--help`):
 
 ```bash
 docker run --rm -p 8087:8087 \
-    registry.gitlab.com/quip.network/faucet:latest \
+    ghcr.io/quipnetwork/faucet:latest \
     --node-url=ws://host.docker.internal:9944 \
     --faucet-key=//Alice \
     --listen-host=0.0.0.0 \

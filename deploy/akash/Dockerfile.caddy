@@ -14,7 +14,7 @@
 # Build (from deploy/akash/):
 #   cp -r ../../../dnsimple-certifier .
 #   docker build -f Dockerfile.caddy \
-#     -t registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3 .
+#     -t ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3 .
 
 FROM golang:1.25-alpine AS certifier-builder
 COPY dnsimple-certifier /src
