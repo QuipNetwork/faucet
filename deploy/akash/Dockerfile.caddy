@@ -14,7 +14,7 @@
 # Build (from deploy/akash/):
 #   cp -r ../../../dnsimple-certifier .
 #   docker build -f Dockerfile.caddy \
-#     -t registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3 .
+#     -t ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3 .
 
 FROM golang:1.25-alpine AS certifier-builder
 COPY dnsimple-certifier /src
@@ -34,7 +34,7 @@ FROM caddy:2-alpine
 
 LABEL org.opencontainers.image.title="quip-faucet-caddy"
 LABEL org.opencontainers.image.description="TLS reverse-proxy for faucet.testnet.quip.network (Akash, dnsimple-certifier, Tarsnap-backed cert persistence)"
-LABEL org.opencontainers.image.source="https://gitlab.com/quip.network/faucet"
+LABEL org.opencontainers.image.source="https://github.com/QuipNetwork/faucet"
 LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 # openssl: self-signed cert (MOCK_CERTIFIER) + boot-time cert validity check.
