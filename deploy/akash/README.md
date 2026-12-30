@@ -2,7 +2,7 @@
 
 Deployment artifacts for the post-`v1`-teardown faucet, using:
 
-- **Rust faucet image**: `registry.gitlab.com/quip.network/faucet:latest` — the Rust binary published by the repo's CI. It derives op-1's real hybrid account **natively** from the mnemonic via `HybridPair::from_string`, so there is no patched image and no master-seed derivation step. Pin `:sha-<short>` instead of `:latest` in `deploy.yaml` for a reproducible deploy.
+- **Rust faucet image**: `ghcr.io/quipnetwork/faucet:latest` — the Rust binary published by the repo's CI. It derives op-1's real hybrid account **natively** from the mnemonic via `HybridPair::from_string`, so there is no patched image and no master-seed derivation step. Pin `:sha-<short>` instead of `:latest` in `deploy.yaml` for a reproducible deploy.
 - **Public bootnode RPC** (no internal `quipnode`): `wss://bootnode-1.testnet.quip.network:20049/rpc` is primary, with `bootnode-2` / `bootnode-3` as ordered failover — the Rust faucet connects to the first reachable and fails over on transport errors. Added in [`bootnodes.quip.network`](https://gitlab.com/quip-infra/bootnodes.quip.network) v0.2-preview-2.
 - **Tarsnap-backed cert persistence** (caddy image `:caddy-deploy-testnet-akash-3` onwards). `/certs` is still ephemeral, but the entrypoint restores the cert dir from the latest matching Tarsnap archive on every boot and exec's caddy without ever calling the certifier. The 12h renewal loop is the *only* certifier caller; on successful renewal it pushes a fresh archive and prunes to the 10 most recent. Decouples container restarts from certifier rate-limit risk — the structural cause of the 2026-05-28 outage. Same pattern as `pad.quip.network`.
 
@@ -34,13 +34,13 @@ cp -r ../../../dnsimple-certifier .   # vendored for build context; .gitignored
 ```sh
 cd deploy/akash
 docker build -f Dockerfile.caddy \
-    -t registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3 .
-docker push registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3
+    -t ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3 .
+docker push ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3
 ```
 
 ## Faucet image
 
-No build step — the deploy uses the upstream `registry.gitlab.com/quip.network/faucet:latest` image (the Rust binary, published by the repo's CI on every merge to `main`). Confirm it is anonymously pullable before submitting to Akash. To pin a specific build, replace `:latest` with `:sha-<short>` in `deploy.yaml`.
+No build step — the deploy uses the upstream `ghcr.io/quipnetwork/faucet:latest` image (the Rust binary, published by the repo's CI on every merge to `main`). Confirm it is anonymously pullable before submitting to Akash. To pin a specific build, replace `:latest` with `:sha-<short>` in `deploy.yaml`.
 
 ## Funder key
 
@@ -59,7 +59,7 @@ docker run --rm -e MOCK_CERTIFIER=1 \
     -e QUIP_HOSTNAME=localhost \
     -e FAUCET_UPSTREAM=host.docker.internal:8087 \
     -p 8443:443 \
-    registry.gitlab.com/quip.network/faucet:caddy-deploy-testnet-akash-3
+    ghcr.io/quipnetwork/faucet:caddy-deploy-testnet-akash-3
 # in another terminal:
 curl -k https://localhost:8443/health
 ```
