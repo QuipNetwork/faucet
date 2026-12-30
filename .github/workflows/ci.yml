@@ -55,8 +55,8 @@ jobs:
           rustup target add wasm32v1-none
           rustup component add rust-src
           cargo fmt --all -- --check
-          cargo clippy --all-targets -- -D warnings
-          cargo test
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
 
   build-binary:
     name: binary-${{ matrix.arch }}
