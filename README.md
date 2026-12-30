@@ -1,6 +1,6 @@
 # Quip Faucet
 
-Standalone dev faucet for [Quip Network](https://gitlab.com/quip.network)
+Standalone dev faucet for [Quip Network](https://github.com/QuipNetwork)
 substrate chains. Listens on HTTP and submits
 signed `FaucetOps.mint` extrinsics from a single funded account
 (the `FaucetOps` authority) to whichever destination is
@@ -15,7 +15,7 @@ drift from the chain. Each request mints through the `FaucetOps` pallet, signed 
 the configured faucet key, so that key must be the chain's `FaucetOps`
 authority and the faucet must be enabled.
 
-Used by [`nodes.quip.network`](https://gitlab.com/quip.network/nodes.quip.network)
+Used by [`nodes.quip.network`](https://github.com/QuipNetwork/nodes.quip.network)
 as the `faucet` profile in its docker-compose stack.
 
 > **Never run against a production chain.** The startup check refuses to
@@ -158,7 +158,7 @@ Runtime environment variables (all optional):
 - `QUIP_FAUCET_FAUCET_KEY` — same as `--faucet-key`.
 
 For the full stack (validator + faucet behind Caddy), see
-[`nodes.quip.network`](https://gitlab.com/quip.network/nodes.quip.network)
+[`nodes.quip.network`](https://github.com/QuipNetwork/nodes.quip.network)
 and run `docker compose --profile validator-cpu --profile faucet up -d`.
 
 ## `/sign` pool
