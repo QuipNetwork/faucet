@@ -51,7 +51,7 @@ jobs:
       - name: Check and test
         run: |
           set -euo pipefail
-          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@gitlab.com/quip.network/quip-validator.git"
+          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@github.com/QuipNetwork/quip-validator.git"
           rustup target add wasm32v1-none
           rustup component add rust-src
           cargo fmt --all -- --check
@@ -96,7 +96,7 @@ jobs:
       - name: Compile release binary
         run: |
           set -euo pipefail
-          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@gitlab.com/quip.network/quip-validator.git"
+          git config --global url."https://github.com/QuipNetwork/quip-validator.git".insteadOf "ssh://git@github.com/QuipNetwork/quip-validator.git"
           rustup target add wasm32v1-none
           rustup component add rust-src
           cargo build --release --locked

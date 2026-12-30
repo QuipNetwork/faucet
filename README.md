@@ -1,6 +1,6 @@
 # Quip Faucet
 
-Standalone dev faucet for [Quip Network](https://gitlab.com/quip.network)
+Standalone dev faucet for [Quip Network](https://github.com/QuipNetwork)
 substrate chains, compiled for the pinned Phase 2 runtime (spec 119, transaction 7).
 A Foundation-appointed operational key submits direct signed `FaucetOps.mint`
 to replenish a dedicated base wallet. The base wallet transfers to `/request`
@@ -17,7 +17,7 @@ A mismatch, revoked key, closed fuse, exhausted budget or unreadable controls
 stops service funding/signing; `/health` reports 503 when checks fail or become
 stale. `--pool-size 0` disables `/sign` only.
 
-Used by [`nodes.quip.network`](https://gitlab.com/quip.network/nodes.quip.network)
+Used by [`nodes.quip.network`](https://github.com/QuipNetwork/nodes.quip.network)
 as the `faucet` profile in its docker-compose stack. The existing environment
 variable is retained; operators must change its value to the appointed authority.
 The startup chain-name guard requires a known dev chain unless explicitly
@@ -148,7 +148,7 @@ Runtime environment variables (all optional):
 - `QUIP_FAUCET_FAUCET_KEY` — same as `--faucet-key`.
 
 For the full stack (validator + faucet behind Caddy), see
-[`nodes.quip.network`](https://gitlab.com/quip.network/nodes.quip.network)
+[`nodes.quip.network`](https://github.com/QuipNetwork/nodes.quip.network)
 and run `docker compose --profile validator-cpu --profile faucet up -d`.
 
 ## `/sign` pool
