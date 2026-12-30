@@ -74,3 +74,6 @@ parking_lot = "0.12"
 # restriction set from the workspace can be layered on once it builds green.
 [lints.rust]
 unsafe_code = "forbid"
+
+[patch."https://gitlab.com/quip.network/quip-solver-core.git"]
+ising-generators = { git = "https://github.com/QuipNetwork/quip-solver-core.git", tag = "v0.0.14" }
