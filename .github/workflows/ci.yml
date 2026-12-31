@@ -24,6 +24,18 @@ concurrency:
 # quip-validator's ci.yml. The package is private, so its GHCR settings must
 # give this repository read access.
 jobs:
+  # Blocks a stable release tag when a dependency is a prerelease or less than
+  # seven days old. On any other run it only reports. Every job that publishes
+  # waits for it.
+  dependency-gate:
+    permissions:
+      contents: read
+      packages: read
+      actions: write
+    uses: QuipNetwork/ci-templates/.github/workflows/dependency-gate.yml@a62b9d92abd5054073efccd1a169fbf834ea0070 # ci migration
+    with:
+      image_tag: v1.2.0
+
   cargo-test:
     name: cargo test
     if: >-
@@ -112,7 +124,7 @@ jobs:
 
   publish-image:
     name: image-${{ matrix.arch }}
-    needs: build-binary
+    needs: [build-binary, dependency-gate]
     if: >-
       (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository) &&
