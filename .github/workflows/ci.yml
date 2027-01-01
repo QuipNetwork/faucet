@@ -94,7 +94,7 @@ jobs:
             runner: [self-hosted, linux, amd64, docker]
             timeout: 60
           - arch: arm64
-            runner: firecracker-large
+            runner: [self-hosted, linux, arm64, docker, 8cpu16gib]
             timeout: 180
     env:
       CARGO_TERM_COLOR: always
@@ -141,7 +141,7 @@ jobs:
           - arch: amd64
             runner: [self-hosted, linux, amd64, docker]
           - arch: arm64
-            runner: firecracker-large
+            runner: [self-hosted, linux, arm64, docker, 8cpu16gib]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

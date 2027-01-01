@@ -3,5 +3,5 @@ self-hosted-runner:
     - amd64
     - arm64
     - docker
-    - firecracker-large
+    - 8cpu16gib
     - macOS
